@@ -132,6 +132,7 @@ private class CatalogDescriptorSignature {
         add(catalog.id)
         add(catalog.name)
         add(catalog.supportsPagination())
+        add(catalog.showInHome)
         catalog.extra.forEach { extra ->
             add(extra.name)
             add(extra.isRequired)
