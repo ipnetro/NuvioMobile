@@ -24,4 +24,23 @@ class AddonManifestParserTest {
         assertEquals(listOf("hidden-movies", "series"), manifest.catalogs.map { it.id })
         assertEquals(listOf(false, true), manifest.catalogs.map { it.showInHome })
     }
+
+    @Test
+    fun `malformed showInHome falls back to visible instead of failing the manifest`() {
+        val manifest = AddonManifestParser.parse(
+            manifestUrl = "https://example.test/manifest.json",
+            payload = """{
+                "id": "addon",
+                "name": "Addon",
+                "version": "1.0.0",
+                "resources": ["catalog"],
+                "types": ["movie"],
+                "catalogs": [
+                    {"type": "movie", "id": "popular", "name": "Popular", "showInHome": {"bad": true}}
+                ]
+            }""",
+        )
+
+        assertEquals(listOf(true), manifest.catalogs.map { it.showInHome })
+    }
 }
